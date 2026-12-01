@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aria Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <header class="header">
+            <h1>ONLINE CALCULATOR</h1>
+            <span id="span" style="color: cyan; font-size: 13px;"></span>
+            <button style="display: none;" id="clear"></button>
+        </header>
+
+        <div class="display" id="display">
+            
+         </div>
+
+        <div class="keypad">
+
+            <div class="numbers">
+                <button id="1">1</button>
+                <button id="2">2</button>
+                <button id="3">3</button>
+
+                <button id="4">4</button>
+                <button id="5">5</button>
+                <button id="6">6</button>
+
+                <button id="7">7</button>
+                <button id="8">8</button>
+                <button id="9">9</button>
+
+                <button class="zero" id="0">0</button>
+            </div>
+
+            <div class="operators">
+                <button id="+">+</button>
+                <button id="-">-</button>
+                <button id="*">×</button>
+                <button id="/">÷</button>
+            </div>
+
+        </div>
+
+        <button class="enter" id="enter">=</button>
+
+    </main>
+
+    <script src="main.js"></script>
+    <script src="keys.js"></script>
+
+</body>
+</html>
