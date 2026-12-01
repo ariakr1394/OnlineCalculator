@@ -18,4 +18,12 @@ document.addEventListener("keydown", function(event) {
         document.getElementById("clear").click();
     }
 
+    else if (key === ".") {
+        document.getElementById(".").click();
+    }
+
+    else if (key === "Backspace") {
+        document.getElementById("backspace").click();
+    }
+
 });
