@@ -15,7 +15,7 @@ function main() {
             ke = this.id;
             
             if(ke == "+" || ke == "-" || ke == "*" || ke == "/"){
-                if(!nt && !fi){
+                if(!nt && !fi && fe != ""){
                     oc = true;
                     document.getElementById("display").innerHTML = ke;
                     op = ke;
