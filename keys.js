@@ -26,4 +26,11 @@ document.addEventListener("keydown", function(event) {
         document.getElementById("backspace").click();
     }
 
+    else if (key === "%") {
+        document.getElementById("%").click();
+    }
+    else if (key === "^") {
+        document.getElementById("x2").click();
+    }
+
 });
