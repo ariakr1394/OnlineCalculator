@@ -6,6 +6,7 @@ function main() {
     let oc = false;
     let nt = false;
     let ob = false;
+    let ot = "";
 
     let buttons = document.querySelectorAll("button");
 
@@ -13,10 +14,17 @@ function main() {
         button.addEventListener("click", function() {
             ke = this.id;
             
-            if(ke == "+" || ke == "-" || ke == "*" || ke == "/"){
+            if(ke == "+" || ke == "-" || ke == "*" || ke == "/" || ke == "%" || ke == "x2"){
                 if(!nt && fn != ""){
                     oc = true;
-                    document.getElementById("display").innerHTML = ke;
+                    if(ke == "+") ot = "+";
+                    else if(ke == "-") ot = "-";
+                    else if(ke == "*") ot = "×";
+                    else if(ke == "/") ot = "÷";
+                    else if(ke == "%") ot = "%";
+                    else if(ke == "x2") ot = "x²";
+                    document.getElementById("display").innerHTML = ot;
+                    ot = "";
                     op = ke;
                 }
             }
@@ -27,10 +35,10 @@ function main() {
                 if(!oc && !nt && !ob){
                     fn += ke;
                     document.getElementById("display").innerHTML = fn;
-                    ob = true;
+
                 }
             }
-            if(ke <= "9" && ke >= "0" || ke == "." ){
+            if((ke <= "9" && ke >= "0") || ke == "." ){
                 if(oc){
                     sn += ke;
                     document.getElementById("display").innerHTML = sn;
@@ -49,6 +57,7 @@ function main() {
                         op = "";
                         oc = false;
                         nt = false;
+                        ob = false;
                         break;
                     case "-":
                         fnn = fnn - snn;
@@ -58,6 +67,7 @@ function main() {
                         op = "";
                         oc = false;
                         nt = false;
+                        ob = false;
                         break;
                     case "*":
                         fnn = fnn * snn;
@@ -67,6 +77,7 @@ function main() {
                         op = "";
                         oc = false;
                         nt = false;
+                        ob = false;
                         break;
                     case "/":
                         fnn = fnn / snn;
@@ -76,6 +87,27 @@ function main() {
                         op = "";
                         oc = false;
                         nt = false;
+                        ob = false;
+                        break;
+                    case "%":
+                        fnn = fnn * snn / 100;
+                        fn = String(fnn);
+                        document.getElementById("display").innerHTML = fn;
+                        sn = "";
+                        op = "";
+                        oc = false;
+                        nt = false;
+                        ob = false;
+                        break;
+                    case "x2":
+                        fnn = fnn ** snn;
+                        fn = String(fnn);
+                        document.getElementById("display").innerHTML = fn;
+                        sn = "";
+                        op = "";
+                        oc = false;
+                        nt = false;
+                        ob = false;
                         break;
                 }
             }
@@ -86,6 +118,7 @@ function main() {
                 op = "";
                 oc = false;
                 nt = false;
+                ob = false;
             }
             if(ke == "backspace"){
                 if(nt && sn != ""){
@@ -95,6 +128,7 @@ function main() {
                 else if(!nt && oc){
                     op = "";
                     oc = false;
+                    ob = true;
                     document.getElementById("display").innerHTML = "";
                 }
                 else if(!nt && fn != "" && !ob){
