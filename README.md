@@ -2,22 +2,28 @@
 
 # Online Calculator
 
-A simple, modern, and responsive calculator built with **HTML, CSS, and JavaScript**.
+A lightweight calculator built with **HTML, CSS, and JavaScript**.
 
-## ✨ Features
+### Features
+- Basic arithmetic operations (`+`, `-`, `×`, `÷`)
+- Percentage calculations (`%`)
+- Exponentiation (`x²`)
+- Decimal number support
+- Backspace and Clear controls
+- Keyboard input support
 
-- Basic arithmetic operations (+, −, ×, ÷)
-- Keyboard support
-- Modern dark UI
-- Smooth button animations
-- Scrollable display
-
-## 🛠️ Technologies
-
+### Technologies
 - HTML5
 - CSS3
-- JavaScript (Vanilla)
+- Vanilla JavaScript
 
-## License: MIT
+### Project Structure
+- `index.html` — Application structure
+- `style.css` — User interface styling
+- `main.js` — Calculation logic and event handling
+- `keys.js` — Keyboard input mapping
+
+### License
+MIT License — Copyright © 2026 Aria Karami
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,100:6366f1&height=100&section=footer" width="100%"/>
