@@ -5,6 +5,7 @@ function main() {
     let ke = ""; 
     let oc = false;
     let nt = false;
+    let ob = false;
 
     let buttons = document.querySelectorAll("button");
 
@@ -23,9 +24,10 @@ function main() {
                 return;
             }
             if((ke <= "9" && ke >= "0") || ke == "."){
-                if(!oc && !nt){
+                if(!oc && !nt && !ob){
                     fn += ke;
                     document.getElementById("display").innerHTML = fn;
+                    ob = true;
                 }
             }
             if(ke <= "9" && ke >= "0" || ke == "." ){
@@ -84,18 +86,29 @@ function main() {
                 op = "";
                 oc = false;
                 nt = false;
-                ec = false;
             }
             if(ke == "backspace"){
                 if(nt && sn != ""){
                     sn = sn.slice(0, -1);
                     document.getElementById("display").innerHTML = sn;
                 }
-                else if(!nt && fn != ""){
+                else if(!nt && oc){
+                    op = "";
+                    oc = false;
+                    document.getElementById("display").innerHTML = "";
+                }
+                else if(!nt && fn != "" && !ob){
                     fn = fn.slice(0, -1);
                     document.getElementById("display").innerHTML = fn;
                 }
+                
             }
+            console.log(`
+                Clicked key: ${ke}
+                First Number: ${fn}
+                Second Number: ${sn}
+                Oprator: ${op}
+            `)
         });
     });
 }
